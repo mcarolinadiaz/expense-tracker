@@ -1,4 +1,5 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
+import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { form, FormField, validate } from '@angular/forms/signals';
@@ -90,6 +91,7 @@ interface TableRow {
     AddButton,
     FormField,
     NavbarActions,
+    NgOptimizedImage,
     ProjectionMonths,
     Select,
     Spinner,

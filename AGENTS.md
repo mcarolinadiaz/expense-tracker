@@ -260,7 +260,7 @@ Tests never call the real INDEC API: each one fakes it with `Http::fake()`, and 
 
 - `SummaryService` combines the month's transactions with the categories, keeps one currency and adds up in integer cents. Each category's `share` is its percentage of the largest category, used only for the width of its bar.
 - Overview and Activity share the month through `SelectedMonthService`, but each page keeps its own currency. The category bars and "View all" are links to Activity with the same currency, and the bar's category. A bar's link has no `aria-label`: its name is its visible text, with "View transactions in" before it in `sr-only` text, because WCAG 2.5.3 asks for a name that contains the visible text, so people using voice control can say what they see. The end-to-end axe tests check it, since jsdom gives no space between the name and the amount.
-- The empty state shows the sloth mascot (`empty-mascot` in `styles.css`), as in the mockup, with an empty `alt` because the title already says what the section is. Activity shows it too, both when the month is empty and when the filters find nothing.
+- The empty state shows the sloth mascot (`empty-mascot` in `styles.css`), as in the mockup, with an empty `alt` because the title already says what the section is. Activity shows it too, both when the month is empty and when the filters find nothing, and so does Projections when a currency has no fixed costs.
 
 **Categories (`categories/`)**
 
@@ -399,18 +399,16 @@ Tests never call the real INDEC API: each one fakes it with `Http::fake()`, and 
 **API on Render** (`https://expense-tracker-api-yf2c.onrender.com`):
 
 - A free Web Service built from `api/Dockerfile` (FrankenPHP), with `api` as its root directory, so only changes in `api/` deploy it. Each push to `main` deploys it, and `/up` is its health check.
-- Its environment variables are `APP_KEY`, `APP_ENV=production`, `APP_DEBUG=false`, `LOG_CHANNEL=stderr` and `CORS_ALLOWED_ORIGINS`. Render sets `PORT`, which the Dockerfile reads.
+- Its environment variables are `APP_KEY`, `APP_ENV=production`, `APP_DEBUG=false`, `LOG_CHANNEL=stderr` and `CORS_ALLOWED_ORIGINS`. Render sets `PORT`, which the Dockerfile reads. The Dockerfile turns off Caddy's admin endpoint (`CADDY_GLOBAL_OPTIONS="admin off"`), which nothing uses and which answered Render's port scan with a `403` in the logs.
 - The image has no `.env`, so the defaults in `config/` must work without one: the cache and sessions use files and the queue is `sync`, never the database.
 - `php artisan optimize` runs when the container starts, so a changed variable only needs a restart. It compiles `resources/views`, which must exist even when empty (`.gitkeep`).
 - Render's proxy sends the client's IP in `X-Forwarded-For`, so `bootstrap/app.php` trusts the proxy (`trustProxies(at: '*')`) and each client gets its own rate limit.
 - The free instance stops after a while without traffic. The first request after that takes up to a minute and fetches the IPC from INDEC again, since the file cache is lost.
 - `/` redirects to `/docs/api`.
 
-**Web on Vercel:** `web/vercel.json` builds with `npm run build`, serves `dist/web/browser` and sends every route to `index.html`. `environment.ts` points `apiUrl` to the API on Render.
+**Web on Vercel** (`https://slow-mango.vercel.app`): `web/vercel.json` builds with `npm run build`, serves `dist/web/browser` and sends every route to `index.html`. `environment.ts` points `apiUrl` to the API on Render.
 
-Still pending:
-
-- Set `CORS_ALLOWED_ORIGINS` on Render to the frontend's Vercel domain.
+`CORS_ALLOWED_ORIGINS` on Render is `https://slow-mango.vercel.app,http://localhost:4200`, so the deployed web and `ng serve` can both call the API.
 
 ## Roadmap
 

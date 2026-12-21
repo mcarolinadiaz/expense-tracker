@@ -260,6 +260,7 @@
     </section>
   } @else if (isEmpty()) {
     <section class="card empty-state" [attr.aria-labelledby]="ids.emptyTitle">
+      <img class="empty-mascot" ngSrc="icons/sloth-mascot.svg" alt="" width="116" height="110" />
       <h2 class="section-title" [id]="ids.emptyTitle">{{ emptyTitle() }}</h2>
       <p class="empty-body">{{ 'projections.emptyBody' | text }}</p>
       <button type="button" class="btn btn-primary" (click)="addFixedCost()">

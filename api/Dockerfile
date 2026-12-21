@@ -23,6 +23,7 @@ RUN php artisan package:discover --ansi \
 USER www-data
 
 ENV PORT=8080
+ENV CADDY_GLOBAL_OPTIONS="admin off"
 EXPOSE 8080
 
 CMD ["sh", "-c", "php artisan optimize && export SERVER_NAME=\":${PORT}\" && exec frankenphp run --config /etc/frankenphp/Caddyfile"]
