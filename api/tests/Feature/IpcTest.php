@@ -128,6 +128,19 @@ test('it is rate limited by IP', function () {
     $this->getJson('/api/ipc')->assertTooManyRequests();
 });
 
+test('each client behind a proxy has its own rate limit', function () {
+    app()->instance(SeriesSettings::class, new SeriesSettings(
+        ...[...get_object_vars(SeriesSettings::fromConfig()), 'rateLimitPerMinute' => 2],
+    ));
+    fakeIpcSeries([['2026-05-01', 100.0], ['2026-06-01', 101.0]]);
+
+    $this->withHeader('X-Forwarded-For', '203.0.113.1')->getJson('/api/ipc')->assertOk();
+    $this->getJson('/api/ipc')->assertOk();
+    $this->getJson('/api/ipc')->assertTooManyRequests();
+
+    $this->withHeader('X-Forwarded-For', '203.0.113.2')->getJson('/api/ipc')->assertOk();
+});
+
 test('invalid months are rejected', function (string $query, string $field) {
     $this->getJson('/api/ipc?'.$query)->assertJsonValidationErrors($field);
 })->with([
