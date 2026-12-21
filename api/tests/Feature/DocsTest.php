@@ -1,5 +1,9 @@
 <?php
 
+test('the home page redirects to the API docs', function () {
+    $this->get('/')->assertRedirect('/docs/api');
+});
+
 test('the API docs are public', function () {
     $this->get('/docs/api')->assertOk();
 });
