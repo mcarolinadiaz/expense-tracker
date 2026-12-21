@@ -394,15 +394,23 @@ Tests never call the real INDEC API: each one fakes it with `Http::fake()`, and 
 - Make small commits with an imperative message, such as "Add monthly summary endpoint".
 - Don't commit or push unless the owner asks.
 
-## Before production
+## Deployment
 
-These development defaults are not yet handled:
+**API on Render** (`https://expense-tracker-api-yf2c.onrender.com`):
 
-- Set `APP_DEBUG=false`, because `true` exposes stack traces in error responses.
-- Set `CORS_ALLOWED_ORIGINS` to the frontend's real domain.
-- Set `apiUrl` in `web/src/environments/environment.ts` to the deployed API. It still points to `php artisan serve`.
-- Make the cache folder, `storage/framework/cache`, writable in the container.
-- Run behind HTTPS.
+- A free Web Service built from `api/Dockerfile` (FrankenPHP), with `api` as its root directory, so only changes in `api/` deploy it. Each push to `main` deploys it, and `/up` is its health check.
+- Its environment variables are `APP_KEY`, `APP_ENV=production`, `APP_DEBUG=false`, `LOG_CHANNEL=stderr` and `CORS_ALLOWED_ORIGINS`. Render sets `PORT`, which the Dockerfile reads.
+- The image has no `.env`, so the defaults in `config/` must work without one: the cache and sessions use files and the queue is `sync`, never the database.
+- `php artisan optimize` runs when the container starts, so a changed variable only needs a restart. It compiles `resources/views`, which must exist even when empty (`.gitkeep`).
+- Render's proxy sends the client's IP in `X-Forwarded-For`, so `bootstrap/app.php` trusts the proxy (`trustProxies(at: '*')`) and each client gets its own rate limit.
+- The free instance stops after a while without traffic. The first request after that takes up to a minute and fetches the IPC from INDEC again, since the file cache is lost.
+- `/` redirects to `/docs/api`.
+
+**Web on Vercel:** `web/vercel.json` builds with `npm run build`, serves `dist/web/browser` and sends every route to `index.html`. `environment.ts` points `apiUrl` to the API on Render.
+
+Still pending:
+
+- Set `CORS_ALLOWED_ORIGINS` on Render to the frontend's Vercel domain.
 
 ## Roadmap
 
@@ -412,7 +420,7 @@ These development defaults are not yet handled:
 | 1 | API | `GET /api/ipc`: monthly IPC from the datos.gob.ar series API (series `148.3_INIVELNAL_DICI_M_26`), cached, with `503` on failure | Done |
 | 2 | API | `GET /api/ipc/factors`: adjustment factors for the next months for a cost that increases every N months, estimating future months from the average of recent months or a custom rate | Done |
 | 3 | API | Remove users, authentication, the CRUD endpoints and MariaDB. Switch to the file cache and restrict CORS | Done |
-| 4 | API | Add API docs, serve the last known IPC data when INDEC is down, and deploy a container | Pending |
+| 4 | API | Add API docs, serve the last known IPC data when INDEC is down, and deploy a container | Done |
 | 5 | Web | Store transactions, categories and fixed costs in IndexedDB behind the existing services, with money in cents, and add backup export and import | Done |
 | 6 | Web | Build the Projections and Data pages from the mockup, make the app a PWA, add translations, add end-to-end tests with Playwright and deploy it | Pending |
 | 7 | Web | Scheduled fixed costs: each fixed cost can add itself to Activity on its payment day, asking for confirmation or automatically, as in the mockup. Needs a new `version()`, a higher `BACKUP_VERSION`, and creating the due transactions when the app opens, without duplicates. Test the migration with a backup from the published version | After the first release |
