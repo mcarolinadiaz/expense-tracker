@@ -1,5 +1,5 @@
 {
-  "appName": "Expense Tracker",
+  "appName": "Slothy Budget",
   "mainNavigation": "Navegación principal",
   "language": "Idioma",
   "openMenu": "Abrir menú",
@@ -225,7 +225,7 @@
     "wiped": "Se borraron todos los datos"
   },
   "backupErrors": {
-    "invalid": "Este archivo no es una copia de Expense Tracker, o está dañado. No se cambió nada.",
+    "invalid": "Este archivo no es una copia de Slothy Budget, o está dañado. No se cambió nada.",
     "newerVersion": "Esta copia viene de una versión más nueva de la app. Actualizá la app y volvé a intentar. No se cambió nada.",
     "tooLarge": "Este archivo pesa más de {{ size }} MB, así que no puede ser una copia. No se cambió nada."
   }

@@ -1,5 +1,5 @@
 {
-  "appName": "Expense Tracker",
+  "appName": "Slothy Budget",
   "mainNavigation": "Main navigation",
   "language": "Language",
   "openMenu": "Open menu",
@@ -225,7 +225,7 @@
     "wiped": "All data deleted"
   },
   "backupErrors": {
-    "invalid": "This file is not an Expense Tracker backup, or it is damaged. Nothing was changed.",
+    "invalid": "This file is not a Slothy Budget backup, or it is damaged. Nothing was changed.",
     "newerVersion": "This backup comes from a newer version of the app. Update the app and try again. Nothing was changed.",
     "tooLarge": "This file is larger than {{ size }} MB, so it can't be a backup. Nothing was changed."
   }

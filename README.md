@@ -1,10 +1,15 @@
-# Expense Tracker
+# Slothy Budget
 
 [![CI](https://github.com/mcarolinadiaz/expense-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/mcarolinadiaz/expense-tracker/actions/workflows/ci.yml)
 
 A personal finance app for everyday use. Record your income and expenses by category, see a summary of each month, and project how much your fixed costs will rise with inflation.
 
 It's built with a **Laravel** API and an **Angular** frontend, both on their current versions.
+
+## Try it
+
+- **App:** [slothy-budget.vercel.app](https://slothy-budget.vercel.app). It installs as an app and works offline. Your data stays in your browser.
+- **API docs:** [expense-tracker-api-yf2c.onrender.com/docs/api](https://expense-tracker-api-yf2c.onrender.com/docs/api). The API runs on a free instance, so the first request after a while without traffic can take up to a minute.
 
 ## Contact
 
@@ -137,6 +142,13 @@ From the root of the repository:
 (cd web && npm test)           # Frontend
 ```
 
+## Deployment
+
+- The frontend is a static site on **Vercel**, configured in `web/vercel.json`.
+- The API runs on **Render** as a container built from `api/Dockerfile`, with FrankenPHP.
+
+Both deploy on every push to `main`.
+
 ## Status
 
-In active development.
+The first version is live. Next up: fixed costs that add themselves to the activity on their payment day, and rent increases by the ICL index.

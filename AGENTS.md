@@ -1,6 +1,6 @@
-# Expense Tracker
+# Slothy Budget
 
-Personal finance app where each person records income and expenses by category, sees a monthly summary, and projects how their fixed costs will increase. See `README.md` for the product overview.
+Slothy Budget, published at `https://slothy-budget.vercel.app`, is a personal finance app where each person records income and expenses by category, sees a monthly summary, and projects how their fixed costs will increase. See `README.md` for the product overview.
 
 ## Architecture
 
@@ -406,9 +406,11 @@ Tests never call the real INDEC API: each one fakes it with `Http::fake()`, and 
 - The free instance stops after a while without traffic. The first request after that takes up to a minute and fetches the IPC from INDEC again, since the file cache is lost.
 - `/` redirects to `/docs/api`.
 
-**Web on Vercel** (`https://slow-mango.vercel.app`): `web/vercel.json` builds with `npm run build`, serves `dist/web/browser` and sends every route to `index.html`. `environment.ts` points `apiUrl` to the API on Render.
+**Web on Vercel** (`https://slothy-budget.vercel.app`): `web/vercel.json` builds with `npm run build`, serves `dist/web/browser` and sends every route to `index.html`. `environment.ts` points `apiUrl` to the API on Render.
 
-`CORS_ALLOWED_ORIGINS` on Render is `https://slow-mango.vercel.app,http://localhost:4200`, so the deployed web and `ng serve` can both call the API.
+`CORS_ALLOWED_ORIGINS` on Render is `https://slothy-budget.vercel.app,http://localhost:4200`, so the deployed web and `ng serve` can both call the API.
+
+**Name:** the app was called Expense Tracker. Its visible name is now Slothy Budget, but these identifiers keep the old name, because changing them would hide each device's data or reject existing backups: the IndexedDB name (`DB_NAME`), `BACKUP_FORMAT` and the backup file name. The repository and the Render service keep it too, since their names are part of URLs.
 
 ## Roadmap
 
@@ -420,7 +422,7 @@ Tests never call the real INDEC API: each one fakes it with `Http::fake()`, and 
 | 3 | API | Remove users, authentication, the CRUD endpoints and MariaDB. Switch to the file cache and restrict CORS | Done |
 | 4 | API | Add API docs, serve the last known IPC data when INDEC is down, and deploy a container | Done |
 | 5 | Web | Store transactions, categories and fixed costs in IndexedDB behind the existing services, with money in cents, and add backup export and import | Done |
-| 6 | Web | Build the Projections and Data pages from the mockup, make the app a PWA, add translations, add end-to-end tests with Playwright and deploy it | Pending |
+| 6 | Web | Build the Projections and Data pages from the mockup, make the app a PWA, add translations, add end-to-end tests with Playwright and deploy it | Done |
 | 7 | Web | Scheduled fixed costs: each fixed cost can add itself to Activity on its payment day, asking for confirmation or automatically, as in the mockup. Needs a new `version()`, a higher `BACKUP_VERSION`, and creating the due transactions when the app opens, without duplicates. Test the migration with a backup from the published version | After the first release |
 | 8 | API + Web | ICL increases for rents: `GET /api/icl/factors` reads the BCRA's ICL (statistics API v4.0, `Monetarias/40`, a daily index), caches it, and returns factors as strings, estimating the days without an official value as the IPC factors do. The BCRA sends `valor` as a JSON number, so convert it to a 2-decimal string before using `bcmath`. In the frontend, add an ICL rule for fixed costs. Confirm in the BCRA manual whether the values for future days are final | After the first release |
 

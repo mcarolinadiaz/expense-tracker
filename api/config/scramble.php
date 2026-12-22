@@ -56,7 +56,7 @@ return [
         /*
          * Description rendered on the home page of the API documentation (`/docs/api`).
          */
-        'description' => 'Public data from INDEC for the Expense Tracker app.',
+        'description' => 'Public data from INDEC for the Slothy Budget app.',
     ],
 
     'ui' => [
